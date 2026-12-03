@@ -202,7 +202,7 @@ def _assets():
     out=[]
     for d in ('env','portraits'):
         for f in sorted(os.listdir(os.path.join(ROOT,d))):
-            if f.endswith('.webp'):out.append(d+'/'+f)
+            if f.endswith(('.webp','.glb')):out.append(d+'/'+f)
     return out
 def _aud(d):
     p=os.path.join(ROOT,d);m={}
