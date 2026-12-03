@@ -1,10 +1,11 @@
 /* ===== 3D 模型：用 GLB 取代某些敵人的點陣精靈 =====
-   模型由 AI 3D 生成（Higgsfield / Tripo），貼圖已壓成 1024px WebP，放在 env/<kind>.glb。
+   模型由 AI 3D 生成（Higgsfield / Tripo），貼圖已壓成 1024px WebP，存成 env/m3d_<kind>.json（glTF，幾何資料內嵌）＋ env/m3d_<kind>_N.webp 貼圖——
+   因為發佈平台不收 .glb 檔。
    做法：精靈照常建立（戰鬥規則、特寫、死亡動畫都不用改），只是把平面圖藏起來，
    在同一個 holder 裡放模型。holder 的位移、縮放、隱藏都會一起帶動模型。
    模型還沒載好、或載入失敗時，就照舊顯示點陣精靈。 */
 const MODEL3D={
-  coil:{file:'env/coil.glb',h:3.9,spin:.12,glow:true},   // 雷暴線圈（頭目）
+  coil:{file:'env/m3d_coil.json',h:3.9,spin:.12,glow:true},   // 雷暴線圈（頭目）
 };
 const M3D={};   // kind -> 已載入的 THREE.Group（原型，用時 clone）
 function m3dMat(m){
@@ -14,7 +15,6 @@ function m3dMat(m){
   if(p.normalMap)p.normalMap.encoding=THREE.LinearEncoding;return p;}
 function m3dLoad(kind){
   const D=MODEL3D[kind];if(!D||M3D[kind]||typeof THREE.GLTFLoader!=='function')return;
-  if(typeof ASSETS!=='undefined'&&!ASSETS.includes(D.file))return;
   M3D[kind]='loading';
   new THREE.GLTFLoader().load(D.file,g=>{
     const root=g.scene;root.traverse(o=>{if(o.isMesh){o.material=m3dMat(o.material);o.castShadow=true;o.receiveShadow=true;}});
